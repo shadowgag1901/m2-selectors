@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Selectors — Simple Demo</title>
+
+  <style>
+    /* =============================================
+       CSS SELECTORS CHEAT SHEET
+       A selector targets which HTML element to style
+       ============================================= */
+
+    /* --- 1. ELEMENT SELECTOR — targets by tag name --- */
+    h1 {
+      color: #2c3e50;
+    }
+
+    /* --- 2. CLASS SELECTOR — targets by class (starts with .) --- */
+    .box {
+      background: #e8f4fd;
+      border: 2px solid #3498db;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 6px;
+    }
+
+    /* --- 3. ID SELECTOR — targets by id (starts with #) --- */
+    #unique-message {
+      background: #ffeaa7;
+      padding: 10px;
+      font-weight: bold;
+    }
+
+    /* --- 4. DESCENDANT SELECTOR — targets child inside parent --- */
+    .box p {
+      color: #555;              /* Only <p> INSIDE .box gets this */
+    }
+
+    /* --- 5. GROUPING SELECTOR — apply same style to many --- */
+    h2, h3 {
+      color: #e74c3c;           /* Both h2 AND h3 turn red */
+    }
+
+    /* --- 6. PSEUDO-CLASS SELECTOR — targets a state (starts with :) --- */
+    a:hover {
+      color: #e74c3c;           /* Link turns red on mouse hover */
+    }
+
+    li:first-child {
+      font-weight: bold;        /* First list item is bold */
+    }
+
+    /* --- 7. ATTRIBUTE SELECTOR — targets by attribute value --- */
+    input[type="text"] {
+      border: 2px solid #3498db;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CSS Selectors — Simple Demo</h1>
+  <p>Open this file and read the <code>&lt;style&gt;</code> block + HTML below.</p>
+
+  <!-- CLASS SELECTOR example (.box) -->
+  <div class="box">
+    <h2>1. Class Selector (.box)</h2>
+    <p>This paragraph is inside .box — styled by the <strong>descendant selector</strong> <code>.box p</code>.</p>
+    <p>So is this one. Only &lt;p&gt; inside .box gets gray text.</p>
+  </div>
+
+  <!-- ID SELECTOR example (#unique-message) -->
+  <div id="unique-message">
+    ⚡ 2. ID Selector — this div has <code>id="unique-message"</code>. An ID should be used only ONCE per page.
+  </div>
+
+  <!-- GROUPING SELECTOR (h2, h3) -->
+  <h3>3. Grouping Selector — both &lt;h2&gt; and &lt;h3&gt; are red (same rule).</h3>
+
+  <!-- PSEUDO-CLASS examples -->
+  <p>
+    4. <a href="#">Hover over this link</a> — it turns red via <code>a:hover</code>.
+  </p>
+  <ul>
+    <li>First item — bold via <code>li:first-child</code></li>
+    <li>Second item — normal weight</li>
+    <li>Third item — normal weight</li>
+  </ul>
+
+  <!-- ATTRIBUTE SELECTOR example -->
+  <p>
+    5. Attribute Selector — <input type="text" placeholder="type here..." value="">
+    (only <code>type="text"</code> inputs get a blue border).
+  </p>
+
+  <p>
+    <input type="checkbox"> Checkbox — NOT styled (not type="text").
+  </p>
+
+</body>
+</html>
